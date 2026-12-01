@@ -8,7 +8,15 @@ A 10-second lead form. The visitor:
 If they try to leave first (mouse leaves the window on desktop, or the first Back press on mobile), a
 **"Get a FREE call back"** popup asks only for their number + best time. It sends **only when they tap "Call me back"**.
 
+## Survey with prize draw (/survey)
+`https://growwwwform.netlify.app/survey`: MSMEs, startups and retail algo traders answer 4–5 tap questions
+(top problems, tools, budget) and enter a draw for a Laptop, Smartphone or 1-Year FREE AMC.
+Each entry → Telegram ("📋 SURVEY ENTRY") + Sheet tab **Survey Entries**. One entry per mobile number.
+Edit prizes, counts and draw date in `CONFIG` at the bottom of `public/survey.html`; the draw terms are in `TERMS` there.
+The thank-you screen has a WhatsApp share link with `?ref=<entry id>`, so the Source column shows who referred whom.
+
 ```
+public/survey.html                    ← prize-draw survey
 public/index.html                     ← the form; edit CONFIG near the bottom
 public/_redirects                     ← /algo /development /automation /marketing links (highlight that issue)
 supabase/functions/submit-growth-lead ← backend (deployed to Supabase)

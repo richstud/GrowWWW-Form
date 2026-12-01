@@ -2,7 +2,7 @@
  * GrowWWW — add-on for your EXISTING website lead Apps Script.
  * Writes form leads into their own tabs in the same Google Sheet:
  *   Algo / Development / Automation / Marketing / General Leads, plus "Callback Requests"
- *   (people who left the form but asked for a call back).
+ *   (people who left the form but asked for a call back), and "Survey Entries" (prize-draw survey at /survey).
  * When a visitor adds optional details later, their existing row is updated (matched by Lead ID).
  * Your website enquiry tab is not touched.
  *
@@ -24,6 +24,7 @@ var GROWTH_STATUSES = ['New', 'Contacted', 'Call scheduled', 'Proposal sent', 'N
 var GROWTH_TABS = {
   'Algo Leads': '#d9b45a', 'Development Leads': '#4f7cff', 'Automation Leads': '#3ecf8e',
   'Marketing Leads': '#ff7a59', 'General Leads': '#a7a299', 'Callback Requests': '#e94b7a',
+  'Survey Entries': '#9b6bff',
   'Corporate Leads': '#1f1f22'
 };
 
@@ -96,7 +97,7 @@ function growthTab_(name, headers) {
     sh.setRowHeight(1, 34);
     sh.setTabColor(GROWTH_TABS[name]);
     sh.setColumnWidths(1, headers.length, 150);
-    var pain = headers.indexOf('Problem (in their words)') + 1;
+    var pain = headers.indexOf('Problem (in their words)') + 1 || headers.indexOf('Fix One Thing') + 1;
     if (pain) sh.setColumnWidth(pain, 320).getRange(2, pain, 2000, 1).setWrap(true);
     var st = headers.indexOf('Status') + 1;
     if (st) sh.getRange(2, st, 2000, 1)

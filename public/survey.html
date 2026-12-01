@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GrowWWW Business Survey: Win a Laptop, Smartphone or 1-Year FREE AMC</title>
+<meta name="description" content="2-minute survey for MSMEs, startups and retail algo traders. Share your biggest business problem and stand a chance to win a laptop, smartphone or 1-year free AMC.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/fav-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Win a Laptop, Smartphone or 1-Year FREE AMC">
+<meta property="og:description" content="2-minute survey for MSMEs, startups & retail algo traders. Free to enter.">
+<meta property="og:image" content="assets/logo-badge.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0b;--panel:#141416;--line:#2a2a2f;--gold:#d9b45a;--gold2:#f3dc95;--text:#f5f2ea;--muted:#a7a299;--ok:#3ecf8e;--err:#ff7a7a;--wa:#25D366}
+*{box-sizing:border-box}
+html,body{margin:0;color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:radial-gradient(900px 520px at 90% -10%,rgba(217,180,90,.18),transparent 60%),radial-gradient(700px 500px at -10% 40%,rgba(217,180,90,.06),transparent 60%),var(--bg)}
+a{color:var(--gold2)}
+button{font:inherit;color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:18px 16px 48px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.brand img{width:40px;height:40px;border-radius:9px;display:block}
+.brand b{font-family:Fraunces,serif;font-size:20px}
+.brand b span{color:var(--gold)}
+.since{font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.timer{font-size:12px;color:var(--gold2);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.timer i{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(62,207,142,.55)}70%{box-shadow:0 0 0 9px rgba(62,207,142,0)}100%{box-shadow:0 0 0 0 rgba(62,207,142,0)}}
+
+h1{font-family:Fraunces,serif;font-weight:800;font-size:clamp(30px,7vw,44px);line-height:1.08;margin:0 0 8px;letter-spacing:-.4px}
+h1 em{font-style:normal;color:var(--gold2)}
+.lead{color:var(--muted);font-size:16px;margin:0 0 14px;line-height:1.5}
+.lead b{color:var(--text)}
+.prize{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;margin:0 0 16px;border:1px dashed rgba(243,220,149,.55);background:linear-gradient(135deg,rgba(217,180,90,.14),rgba(217,180,90,.02))}
+.prize svg{flex:0 0 auto}
+.prize div{font-size:14px;line-height:1.4;color:#d8d4cb}
+.prize b{color:var(--gold2)}
+
+.card{background:linear-gradient(180deg,#1a1a1d,var(--panel));border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.step{display:none;animation:fade .25s ease}
+.step.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.q{font-weight:700;font-size:17px;margin:2px 2px 12px}
+.q small{display:block;font-weight:500;font-size:13px;color:var(--muted);margin-top:3px}
+
+.issues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.issue{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;cursor:pointer;min-height:96px;padding:14px;border-radius:14px;border:1px solid var(--line);background:#0f0f11;transition:.15s}
+.issue:hover,.issue:focus-visible{border-color:var(--gold);background:rgba(217,180,90,.08);outline:none}
+.issue svg{width:26px;height:26px;stroke:var(--gold)}
+.issue span{font-size:15px;font-weight:600;line-height:1.3}
+
+.picked{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:12px;background:rgba(217,180,90,.1);border:1px solid rgba(217,180,90,.4);margin-bottom:16px;font-size:14px}
+.picked b{color:var(--gold2);font-weight:700}
+.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px;padding:4px}
+
+.f{margin-bottom:14px}
+.f label,.f .lb{display:block;font-size:13.5px;font-weight:600;margin-bottom:7px}
+.f .opt{color:var(--muted);font-weight:400}
+input[type=text],input[type=email],input[type=tel],textarea,select{width:100%;background:#0c0c0e;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:14px;font:16px Inter,sans-serif;outline:none;transition:border .2s,box-shadow .2s}
+textarea{min-height:90px;resize:vertical;line-height:1.5}
+select{appearance:none}
+input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,180,90,.18)}
+::placeholder{color:#64615b}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:420px){.row2{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;cursor:pointer;user-select:none;border:1px solid var(--line);background:#0c0c0e;color:#d8d4cb;border-radius:999px;padding:10px 14px;font-size:14px;transition:.15s}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip.on{border-color:var(--gold);background:rgba(217,180,90,.15);color:var(--gold2)}
+.chip:focus-within{box-shadow:0 0 0 3px rgba(217,180,90,.25)}
+.err input,.err .chip{border-color:var(--err)}
+.emsg{display:none;color:var(--err);font-size:12.5px;margin-top:6px}
+.err .emsg{display:block}
+
+.btn{width:100%;border:0;cursor:pointer;font-weight:800;font-size:17px;border-radius:14px;padding:16px 18px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#141107;box-shadow:0 10px 28px rgba(217,180,90,.25);transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+.btn.ghost{background:transparent;color:var(--gold2);border:1px solid rgba(217,180,90,.5);box-shadow:none}
+.fine{font-size:12px;color:#7f7b73;text-align:center;margin:10px 0 0;line-height:1.5}
+.formerr{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(255,122,122,.1);color:var(--err);font-size:13px}
+.algo-note{display:none;font-size:12px;color:#8d897f;margin:-4px 0 12px;line-height:1.45}
+
+.thanks{text-align:center}
+.thanks h2{font-family:Fraunces,serif;font-size:28px;margin:6px 0 4px}
+.thanks p{color:var(--muted);margin:0 0 12px;line-height:1.5}
+.lid{display:inline-block;margin:0 0 14px;padding:5px 10px;border-radius:8px;border:1px dashed var(--gold);color:var(--gold2);font-size:12.5px;letter-spacing:1px}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;background:var(--wa);color:#fff;font-weight:700;font-size:16px;padding:15px;border-radius:14px;margin-bottom:16px}
+.more{text-align:left;border-top:1px solid var(--line);padding-top:16px;margin-top:4px}
+.more h3{font-size:16px;margin:0 0 4px}
+.more p{text-align:left;font-size:13.5px}
+.done{color:var(--ok);font-weight:700;text-align:center;padding:12px}
+
+.offer{margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.offer div{display:flex;gap:8px;align-items:center;font-size:13.5px;color:#d8d4cb;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.025);border:1px solid #232326}
+.offer svg{flex:0 0 auto}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:18px 0 0;padding:0;list-style:none;color:var(--muted);font-size:12.5px}
+.trust li:before{content:"✓";color:var(--gold);margin-right:6px;font-weight:700}
+footer{margin-top:26px;text-align:center;color:#6d6a63;font-size:12px;line-height:1.6}
+.demo{display:none;margin-top:10px;font-size:12px;color:#c9a64c;text-align:center}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* exit popup */
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.65);padding:12px}
+.modal.on{display:flex;animation:fade .2s ease}
+@media(min-width:600px){.modal{align-items:center}}
+.sheet{width:100%;max-width:440px;background:#161618;border:1px solid rgba(217,180,90,.45);border-radius:20px;padding:20px;position:relative}
+.sheet h2{font-family:Fraunces,serif;font-size:24px;margin:0 0 4px}
+.sheet p{color:var(--muted);margin:0 0 14px;font-size:14.5px;line-height:1.45}
+.x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--muted);font-size:24px;cursor:pointer}
+
+h1{font-size:clamp(28px,6.4vw,40px)}
+.prizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 10px}
+.prize-c{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:14px 8px;border-radius:16px;border:1px solid rgba(217,180,90,.45);background:linear-gradient(160deg,rgba(217,180,90,.16),rgba(217,180,90,.02))}
+.prize-c b{font-size:14.5px;line-height:1.25}
+.prize-c span{font-size:12px;color:var(--muted)}
+.dline{font-size:13px;color:var(--gold2);text-align:center;margin:0 0 16px}
+.bar{height:5px;border-radius:5px;background:var(--line);overflow:hidden;margin:0 0 16px}
+.bar i{display:block;height:100%;width:10%;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .35s}
+.segs{display:grid;gap:10px}
+.seg{display:flex;align-items:center;gap:14px;text-align:left;cursor:pointer;padding:16px;border-radius:14px;border:1px solid var(--line);background:#0f0f11;transition:.15s;min-height:72px}
+.seg:hover,.seg:focus-visible{border-color:var(--gold);background:rgba(217,180,90,.08);outline:none}
+.seg b{display:block;font-size:16px}
+.seg small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pchip{display:flex;flex-direction:column;align-items:center;gap:6px;border-radius:14px;padding:12px 6px;text-align:center;font-weight:600}
+.pchip svg{stroke:var(--gold)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);line-height:1.5;cursor:pointer;font-weight:400}
+.consent input{margin-top:3px;accent-color:var(--gold);width:18px;height:18px;flex:0 0 auto}
+.err .consent{color:var(--err)}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.thanks .btn.ghost{margin-top:4px}
+.terms{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--muted);font-size:13px;background:rgba(255,255,255,.02)}
+.terms summary{cursor:pointer;color:var(--text);font-weight:600}
+.terms ul{margin:10px 0 0;padding-left:18px;line-height:1.55}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="https://www.growwww.in" target="_blank" rel="noopener">
+      <img src="assets/logo-badge.png" alt="GrowWWW logo" width="40" height="40">
+      <div><b>Grow<span>WWW</span></b><div class="since">Since 2015</div></div>
+    </a>
+    <div class="timer"><i></i><span>2-minute survey</span></div>
+  </header>
+
+  <h1>Tell us your biggest problem. <em>Win a Laptop, Smartphone</em> or 1-Year FREE AMC.</h1>
+  <p class="lead">We're studying the real problems of <b>MSMEs, startups and retail algo traders</b>. Answer a few taps, and you're in the draw.</p>
+
+  <div class="prizes" id="prizes"></div>
+  <div class="dline" id="dline"></div>
+
+  <main class="card" id="card">
+    <div class="bar"><i id="barFill"></i></div>
+
+    <!-- STEP 1 -->
+    <section class="step on" id="s1" aria-label="Who are you">
+      <div class="q">You are a…</div>
+      <div class="segs" id="segs"></div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="step" id="s2" aria-label="Questions">
+      <form id="qform" novalidate>
+        <div class="picked"><span>You: <b id="segText"></b></span><button type="button" class="linkbtn" id="back1">Change</button></div>
+        <div id="qs"></div>
+        <p class="algo-note" id="algoNote">GrowWWW builds trading software only. No investment advice, tips or guaranteed returns.</p>
+        <button class="btn" type="submit">Next: enter the draw
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></button>
+      </form>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="step" id="s3" aria-label="Enter the draw">
+      <form id="eform" novalidate>
+        <div class="hp"><label>Leave empty<input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>
+        <div class="f"><div class="lb">Which prize would you love to win?</div><div class="cards3" id="prizePick"></div></div>
+        <div class="f"><label for="wish">If you could fix ONE thing in your work tomorrow, what would it be? <span class="opt">(optional)</span></label>
+          <textarea id="wish" name="wish" maxlength="1000" placeholder="e.g. Stop chasing customers for payments on WhatsApp"></textarea></div>
+        <div class="row2">
+          <div class="f"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required><div class="emsg">Please enter your name.</div></div>
+          <div class="f"><label for="phone">WhatsApp number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98xxx xxxxx" required><div class="emsg">Enter a valid number.</div></div>
+        </div>
+        <div class="row2">
+          <div class="f"><label for="city">City</label><input id="city" name="city" type="text" autocomplete="address-level2"></div>
+          <div class="f"><label for="email">Email <span class="opt">(optional)</span></label><input id="email" name="email" type="email" autocomplete="email"><div class="emsg">Please check the email.</div></div>
+        </div>
+        <div class="f" id="consentF">
+          <label class="consent"><input type="checkbox" id="consent"> I'm 18+ and agree to the <a href="#terms" id="termsLink">draw terms</a>, and to GrowWWW contacting me on WhatsApp/phone about my answers.</label>
+          <div class="emsg">Please accept to enter the draw.</div>
+        </div>
+        <button class="btn" type="submit" id="enterBtn">Enter the draw
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"></path><path d="M12 17v4"></path><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"></path></svg></button>
+        <div class="formerr" id="formerr"></div>
+        <p class="fine">One entry per mobile number. Your answers stay private; we only publish anonymous totals.</p>
+      </form>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="step thanks" id="s4" aria-label="Thank you">
+      <h2 id="tyTitle"></h2>
+      <p id="tySub"></p>
+      <div class="lid" id="tyId"></div>
+      <a class="wa" id="shareWa" href="#" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.3 23.7l6.2-1.6a11.8 11.8 0 0 0 5.6 1.4h.1A11.8 11.8 0 0 0 20.5 3.5zM12.2 21.4a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6z"></path></svg>
+        Share with a business friend
+      </a>
+      <a class="btn ghost" href="./" style="text-decoration:none">Need help now? Get a free call back</a>
+      <div class="demo" id="demoNote">Preview mode: nothing was saved. Open the live link to enter.</div>
+    </section>
+  </main>
+
+  <details class="terms" id="terms">
+    <summary>Draw terms (summary)</summary>
+    <ul id="termsList"></ul>
+  </details>
+  <ul class="trust"><li>Since 2015</li><li>Mumbai · Navi Mumbai · Lucknow</li><li>GST-registered</li><li>Free to enter</li></ul>
+  <footer>© GrowWWW · <a href="https://www.growwww.in" target="_blank" rel="noopener">www.growwww.in</a> · <a href="mailto:anshu@growwww.in">anshu@growwww.in</a></footer>
+</div>
+
+<!-- EXIT POPUP -->
+<div class="modal" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitTitle">
+  <div class="sheet">
+    <button class="x" type="button" id="exitClose" aria-label="Close">×</button>
+    <div id="exitBody">
+      <h2 id="exitTitle">No time for the survey?</h2>
+      <p>Get a <b style="color:var(--gold2)">FREE call back</b> about your biggest problem instead. Just your number.</p>
+      <form id="exitForm" novalidate>
+        <div class="hp"><label>Leave empty<input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>
+        <div class="f"><label for="exitPhone">WhatsApp number</label><input id="exitPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98xxx xxxxx"><div class="emsg">Enter a valid number.</div></div>
+        <div class="f"><div class="lb">Best time to call</div><div class="chips" id="exitTimes"></div></div>
+        <button class="btn" type="submit" id="exitBtn">Call me back</button>
+        <div class="formerr" id="exitErr"></div>
+        <p class="fine">By tapping you agree to be contacted by GrowWWW on WhatsApp or phone.<br><button type="button" class="linkbtn" id="exitNo">No thanks</button></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================== EDIT THESE ================== */
+var CONFIG = {
+  WHATSAPP_NUMBER: '918454075281',
+  DRAW_DATE: '2027-01-31T18:00:00+05:30',          // when the draw happens (IST)
+  PRIZES: [                                          // what you will actually give away
+    { id: 'Laptop', label: 'Laptop', count: '1 winner' },
+    { id: 'Smartphone', label: 'Smartphone', count: '1 winner' },
+    { id: '1-Year FREE AMC', label: '1-Year FREE AMC', count: '10 winners' }
+  ],
+  ENDPOINT: 'https://aryvikihjbpedoytwkxc.supabase.co/functions/v1/submit-growth-lead',
+  SUPABASE_KEY: 'sb_publishable_BoBmySCMw0yfBN9AHb_UtQ_npRMAZwV'
+};
+var TERMS = [
+  'Free to enter. No purchase or payment needed.',
+  'Open to individuals aged 18+ living in India. One entry per mobile number; duplicate or fake entries are removed.',
+  'Winners are picked at random from all complete entries on {DRAW}, and the draw is shown live on Instagram @growwwwonline.',
+  'Winners are contacted on WhatsApp and must reply within 7 days with valid ID, or another winner is picked.',
+  'Prizes cannot be exchanged for cash or transferred. Model/brand of laptop and smartphone is decided by GrowWWW.',
+  'Any tax on prizes (including TDS where applicable) is handled as per Indian tax law.',
+  'GrowWWW staff and their families cannot enter.',
+  'Answers are used to understand business problems and may be published only as anonymous totals. We contact you only about your answers and the draw, and you can opt out anytime.'
+];
+/* ================================================ */
+
+var IC = {
+  shop: '<path d="M3 9l1.5-5h15L21 9"></path><path d="M4 9v11h16V9"></path><path d="M9 20v-6h6v6"></path><path d="M3 9h18"></path>',
+  rocket: '<path d="M5 15c-1.5 1.5-2 4-2 6 2 0 4.5-.5 6-2"></path><path d="M9 15l-3-3c1-3 3.5-7 9-9 1.5 0 3 .5 3 .5s.5 1.5.5 3c-2 5.5-6 8-9 9z"></path><circle cx="15" cy="9" r="1.5"></circle>',
+  chart: '<path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path><path d="M15 8h4v4"></path>',
+  laptop: '<rect x="4" y="4" width="16" height="11" rx="1.5"></rect><path d="M2 19h20"></path><path d="M9 19l.5-1.5h5L15 19"></path>',
+  phone: '<rect x="7" y="2.5" width="10" height="19" rx="2"></rect><path d="M11 18.5h2"></path>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M9 12l2 2 4-4"></path>'
+};
+var PRIZE_IC = { 'Laptop': 'laptop', 'Smartphone': 'phone', '1-Year FREE AMC': 'shield' };
+var SEGS = [
+  { id: 'msme', t: 'MSME / Small business owner', d: 'Shop, factory, clinic, agency…', i: 'shop' },
+  { id: 'startup', t: 'Startup founder or team', d: 'Idea, MVP or growing', i: 'rocket' },
+  { id: 'algo', t: 'Retail algo trader / developer', d: 'Building or running strategies', i: 'chart' }
+];
+// [key, question, type: one|many, options, required, maxPick]  budget options: [label, score]
+var Q = {
+  msme: [
+    ['bizType', 'Your business', 'one', ['Retail / Shop', 'Manufacturing', 'Trading / Distribution', 'Services / Agency', 'Healthcare / Clinic', 'Education / Coaching', 'Food / Restaurant / Sweets', 'Real estate', 'Other'], true],
+    ['teamSize', 'Team size', 'one', ['Just me', '2–10', '11–50', '51–200', '200+'], true],
+    ['challenges', 'Your top problems (pick up to 3)', 'many', ['Getting new customers', 'Following up on leads', 'Manual work / Excel', 'Billing, GST & payments', 'Inventory & orders', 'Staff & attendance', 'Weak online presence', 'Slow WhatsApp support'], true, 3],
+    ['tools', 'What do you use today?', 'many', ['Excel / Sheets', 'Tally / Busy', 'WhatsApp Business', 'Paper registers', 'A CRM / ERP', 'Website / online store', 'Nothing yet'], false],
+    ['budget', 'Monthly budget you\'d spend to fix this', 'one', [['Under ₹5k', 5], ['₹5k – 20k', 15], ['₹20k – 50k', 28], ['₹50k+', 40], ['Not sure', 8]], false]
+  ],
+  startup: [
+    ['stage', 'Your stage', 'one', ['Idea', 'Building MVP', 'Launched', 'Revenue & growing'], true],
+    ['teamSize', 'Team size', 'one', ['Solo founder', '2–5', '6–20', '20+'], true],
+    ['challenges', 'Your top problems (pick up to 3)', 'many', ['Building the MVP fast', 'Finding a reliable tech team', 'Getting first users / leads', 'Marketing on a small budget', 'Automating operations', 'App performance & scaling', 'Investor-ready product demo'], true, 3],
+    ['tools', 'Who builds your tech today?', 'many', ['In-house developers', 'Freelancers', 'An agency', 'No-code tools', 'Nobody yet'], false],
+    ['budget', 'Tech budget for the next 3 months', 'one', [['Under ₹50k', 5], ['₹50k – 2L', 18], ['₹2L – 5L', 30], ['₹5L+', 40], ['Not sure', 8]], false]
+  ],
+  algo: [
+    ['experience', 'Trading experience', 'one', ['Less than 1 year', '1–3 years', '3–5 years', '5+ years'], true],
+    ['markets', 'Markets you trade', 'many', ['Index F&O', 'Stock F&O', 'Equity cash', 'Commodity (MCX)', 'Currency', 'Crypto', 'US markets'], true],
+    ['platform', 'You build strategies in…', 'one', ['Python', 'TradingView / Pine', 'Amibroker', 'Excel / manual', 'None yet'], true],
+    ['challenges', 'Your top problems (pick up to 3)', 'many', ['Coding my strategy', 'Broker API issues', 'Reliable backtesting', 'Execution & slippage', 'Server / VPS uptime', 'Risk management', 'Sticking to my rules'], true, 3],
+    ['budget', 'Budget to build or fix your setup', 'one', [['Under ₹25k', 5], ['₹25k – 75k', 18], ['₹75k – 2L', 30], ['₹2L+', 40], ['Not sure', 8]], false]
+  ]
+};
+
+var LOADED_AT = Date.now(), params = {}, seg = null, submitted = false, exitShown = false;
+function $(s, r) { return (r || document).querySelector(s); }
+function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+function svg(p, n, c) { return '<svg width="' + n + '" height="' + n + '" viewBox="0 0 24 24" fill="none" stroke="' + (c || 'currentColor') + '" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
+function isPreview() { return location.protocol === 'file:' || location.protocol === 'about:' || location.origin === 'null'; }
+function validPhone(v) { var d = v.replace(/\D/g, ''); return d.length >= 10 && d.length <= 15; }
+function drawDateText() { var d = new Date(CONFIG.DRAW_DATE); return isNaN(d) ? '' : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }); }
+
+/* ---------- static UI ---------- */
+$('#prizes').innerHTML = CONFIG.PRIZES.map(function (p) {
+  return '<div class="prize-c">' + svg(IC[PRIZE_IC[p.id] || 'shield'], 40, '#f3dc95') + '<b>' + esc(p.label) + '</b><span>' + esc(p.count) + '</span></div>';
+}).join('');
+$('#segs').innerHTML = SEGS.map(function (s) {
+  return '<button type="button" class="seg" data-id="' + s.id + '">' + svg(IC[s.i], 30, '#d9b45a') + '<span><b>' + esc(s.t) + '</b><small>' + esc(s.d) + '</small></span></button>';
+}).join('');
+$('#prizePick').innerHTML = CONFIG.PRIZES.map(function (p, k) {
+  return '<label class="chip pchip' + (k === 0 ? ' on' : '') + '"><input type="radio" name="prize" value="' + esc(p.id) + '"' + (k === 0 ? ' checked' : '') + '>' + svg(IC[PRIZE_IC[p.id] || 'shield'], 26) + '<span>' + esc(p.label) + '</span></label>';
+}).join('');
+$('#termsList').innerHTML = TERMS.map(function (t) { return '<li>' + esc(t.replace('{DRAW}', drawDateText())) + '</li>'; }).join('');
+$('#exitTimes').innerHTML = ['Anytime', 'Morning', 'Afternoon', 'Evening'].map(function (t, k) {
+  return '<label class="chip' + (k === 0 ? ' on' : '') + '"><input type="radio" name="callTime" value="' + t + '"' + (k === 0 ? ' checked' : '') + '>' + t + '</label>';
+}).join('');
+$('#termsLink').addEventListener('click', function (e) { e.preventDefault(); $('#terms').open = true; $('#terms').scrollIntoView({ behavior: 'smooth' }); });
+
+function tick() {
+  var d = new Date(CONFIG.DRAW_DATE), ms = d - Date.now();
+  if (isNaN(d)) return;
+  if (ms <= 0) { $('#dline').textContent = 'The draw has closed. Thank you for taking part!'; return; }
+  var s = Math.floor(ms / 1000);
+  $('#dline').innerHTML = 'Draw on <b>' + esc(drawDateText()) + '</b> · closes in ' + Math.floor(s / 86400) + 'd ' + ('0' + Math.floor(s % 86400 / 3600)).slice(-2) + 'h ' + ('0' + Math.floor(s % 3600 / 60)).slice(-2) + 'm';
+}
+tick(); setInterval(tick, 30000);
+
+/* ---------- chips ---------- */
+document.addEventListener('change', function (e) {
+  var inp = e.target; if (!inp.closest || !inp.closest('.chip')) return;
+  var box = inp.closest('[data-max]');
+  if (box && inp.checked && $$('input:checked', box).length > +box.getAttribute('data-max')) { inp.checked = false; box.classList.add('shake'); setTimeout(function () { box.classList.remove('shake'); }, 400); }
+  $$('input[name="' + inp.name + '"]', inp.form || document).forEach(function (i) { i.closest('.chip').classList.toggle('on', i.checked); });
+  var f = inp.closest('.f'); if (f) f.classList.remove('err');
+});
+document.addEventListener('input', function (e) { var f = e.target.closest && e.target.closest('.f'); if (f) f.classList.remove('err'); });
+
+function go(id, pct) {
+  $$('.step').forEach(function (s) { s.classList.toggle('on', s.id === id); });
+  $('#barFill').style.width = pct + '%';
+  var top = $('#card').getBoundingClientRect().top;
+  if (top < 0 || top > window.innerHeight * 0.6) $('#card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ---------- step 1 ---------- */
+$('#segs').addEventListener('click', function (e) {
+  var b = e.target.closest('.seg'); if (!b) return;
+  seg = b.getAttribute('data-id');
+  var s = SEGS.filter(function (x) { return x.id === seg; })[0];
+  $('#segText').textContent = s.t;
+  $('#algoNote').style.display = seg === 'algo' ? 'block' : 'none';
+  $('#qs').innerHTML = Q[seg].map(function (q) {
+    var type = q[2] === 'many' ? 'checkbox' : 'radio';
+    return '<div class="f" data-key="' + q[0] + '"' + (q[4] ? ' data-req' : '') + (q[5] ? ' data-max="' + q[5] + '"' : '') + '><div class="lb">' + esc(q[1]) + (q[4] ? '' : ' <span class="opt">(optional)</span>') + '</div><div class="chips">' +
+      q[3].map(function (o) { var lab = Array.isArray(o) ? o[0] : o, sc = Array.isArray(o) ? o[1] : 0;
+        return '<label class="chip"><input type="' + type + '" name="' + q[0] + '" value="' + esc(lab) + '" data-score="' + sc + '">' + esc(lab) + '</label>'; }).join('') +
+      '</div><div class="emsg">Please pick ' + (type === 'radio' ? 'one' : 'at least one') + '.</div></div>';
+  }).join('');
+  go('s2', 40);
+});
+$('#back1').addEventListener('click', function () { go('s1', 10); });
+
+/* ---------- step 2 ---------- */
+$('#qform').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var bad = null;
+  $$('[data-req]', $('#qs')).forEach(function (f) { var ok = $$('input:checked', f).length > 0; f.classList.toggle('err', !ok); if (!ok) bad = bad || f; });
+  if (bad) { bad.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  go('s3', 75);
+});
+
+/* ---------- send ---------- */
+function source() {
+  var s = params.utm_source || params.src || '';
+  if (params.ref) s += (s ? ' / ' : '') + 'ref ' + params.ref;
+  if (params.utm_campaign) s += (s ? ' / ' : '') + params.utm_campaign;
+  if (!s && document.referrer) { try { s = new URL(document.referrer).hostname; } catch (e) {} }
+  return s || 'Direct';
+}
+function send(p) {
+  p._t = LOADED_AT;
+  if (isPreview()) return new Promise(function (res) { setTimeout(function () { res({ ok: true, leadId: 'SRV-PREVIEW' }); }, 500); });
+  return fetch(CONFIG.ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': CONFIG.SUPABASE_KEY }, body: JSON.stringify(p) })
+    .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || 'Something went wrong.'); return j; }); });
+}
+function fail(box, err, btn, label) {
+  btn.disabled = false; btn.innerHTML = label;
+  box.innerHTML = esc(err && err.message && !/fetch/i.test(err.message) ? err.message : 'Network problem.') + ' Please try again, or <a href="https://wa.me/' + CONFIG.WHATSAPP_NUMBER + '" target="_blank" rel="noopener">WhatsApp us</a>.';
+  box.style.display = 'block';
+}
+
+/* ---------- step 3 ---------- */
+$('#eform').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = e.target, bad = null;
+  $$('.f', f).forEach(function (x) { x.classList.remove('err'); });
+  if (!$('#name').value.trim()) { $('#name').closest('.f').classList.add('err'); bad = bad || $('#name'); }
+  if (!validPhone($('#phone').value)) { $('#phone').closest('.f').classList.add('err'); bad = bad || $('#phone'); }
+  var em = $('#email').value.trim();
+  if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { $('#email').closest('.f').classList.add('err'); bad = bad || $('#email'); }
+  if (!$('#consent').checked) { $('#consentF').classList.add('err'); bad = bad || $('#consent'); }
+  if (bad) { bad.focus(); return; }
+  var p = { kind: 'survey', segment: seg, formType: seg, consent: 'yes', name: $('#name').value.trim(), phone: $('#phone').value.trim(),
+    city: $('#city').value.trim(), email: em, wish: $('#wish').value.trim(), source: source(), hp: f.hp.value };
+  var pz = $('input[name=prize]:checked'); p.prize = pz ? pz.value : '';
+  Q[seg].forEach(function (q) {
+    var vals = $$('input[name="' + q[0] + '"]:checked', $('#qs'));
+    p[q[0]] = vals.map(function (i) { return i.value; }).join(', ');
+    if (q[0] === 'budget' && vals[0]) p._budgetScore = vals[0].getAttribute('data-score');
+  });
+  var btn = $('#enterBtn'), label = btn.innerHTML;
+  btn.disabled = true; btn.textContent = 'Entering…'; $('#formerr').style.display = 'none';
+  send(p).then(function (j) {
+    submitted = true;
+    $('#tyTitle').textContent = j.duplicate ? 'You\'re already in, ' + p.name.split(/\s+/)[0] + '!' : 'You\'re in the draw, ' + p.name.split(/\s+/)[0] + '!';
+    $('#tySub').textContent = 'The draw is on ' + drawDateText() + ', live on Instagram @growwwwonline. We\'ll WhatsApp the winners. Thanks for sharing your problems: we may reach out with a free fix plan.';
+    $('#tyId').textContent = 'ENTRY ID · ' + j.leadId;
+    var link = location.origin + location.pathname + '?ref=' + encodeURIComponent(j.leadId);
+    var msg = 'I just took a 2-minute business survey by GrowWWW and entered a draw to win a Laptop, Smartphone or 1-Year FREE AMC. Free to enter 👇\n' + link;
+    $('#shareWa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+    $('#demoNote').style.display = isPreview() ? 'block' : 'none';
+    go('s4', 100);
+  }).catch(function (err) { fail($('#formerr'), err, btn, label); });
+});
+
+/* ---------- exit popup (sends only when "Call me back" is tapped) ---------- */
+function openExit() {
+  if (submitted || exitShown) return;
+  try { if (sessionStorage.getItem('gw_sexit')) return; sessionStorage.setItem('gw_sexit', '1'); } catch (e) {}
+  exitShown = true;
+  if ($('#phone').value) $('#exitPhone').value = $('#phone').value;
+  $('#exitModal').classList.add('on');
+}
+function closeExit() { $('#exitModal').classList.remove('on'); }
+document.addEventListener('mouseout', function (e) { if (!e.relatedTarget && e.clientY <= 0) openExit(); });
+try { history.pushState({ gw: 1 }, ''); window.addEventListener('popstate', function () { if (!submitted && !exitShown) openExit(); }); } catch (e) {}
+var hiddenAt = 0;
+document.addEventListener('visibilitychange', function () {
+  if (document.visibilityState === 'hidden') { if (Date.now() - LOADED_AT > 4000) hiddenAt = Date.now(); }
+  else if (hiddenAt) { hiddenAt = 0; setTimeout(openExit, 300); }
+});
+window.addEventListener('beforeunload', function (e) {
+  if (submitted || !seg) return;
+  setTimeout(openExit, 500); e.preventDefault(); e.returnValue = ''; return '';
+});
+$('#exitClose').addEventListener('click', closeExit);
+$('#exitNo').addEventListener('click', closeExit);
+$('#exitModal').addEventListener('click', function (e) { if (e.target.id === 'exitModal') closeExit(); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeExit(); });
+$('#exitForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var ph = $('#exitPhone'); ph.closest('.f').classList.remove('err');
+  if (!validPhone(ph.value)) { ph.closest('.f').classList.add('err'); ph.focus(); return; }
+  var ct = $('#exitTimes input:checked'), segObj = SEGS.filter(function (x) { return x.id === seg; })[0];
+  var btn = $('#exitBtn'), label = btn.innerHTML; btn.disabled = true; btn.textContent = 'Sending…';
+  send({ kind: 'callback', formType: seg || 'general', issue: 'Survey visitor' + (segObj ? ' · ' + segObj.t : ''), phone: ph.value.trim(),
+    name: $('#name').value.trim(), callTime: ct ? ct.value : 'Anytime', source: source(), hp: e.target.hp.value })
+    .then(function () {
+      submitted = true;
+      $('#exitBody').innerHTML = '<h2>Thank you!</h2><p>We\'ll call you soon.' + (isPreview() ? ' <span style="color:#c9a64c">(Preview mode: nothing was sent.)</span>' : '') + '</p><button class="btn" type="button" onclick="document.getElementById(\'exitModal\').classList.remove(\'on\')">Close</button>';
+    }).catch(function (err) { fail($('#exitErr'), err, btn, label); });
+});
+
+/* ---------- boot ---------- */
+try { new URLSearchParams(location.search).forEach(function (v, k) { params[k] = v; }); } catch (e) {}
+$('#barFill').style.width = '10%';
+</script>
+</body>
+</html>

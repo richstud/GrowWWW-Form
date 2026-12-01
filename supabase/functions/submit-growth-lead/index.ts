@@ -4,6 +4,7 @@
 //   "lead"     - the 10-second form: issue + name + WhatsApp + best time (+ optional budget)
 //   "callback" - exit popup: issue + WhatsApp + best time (visitor was leaving)
 //   "details"  - optional extra details sent after a lead (leadId + same phone)
+//   "survey"   - prize-draw survey (/survey): segment answers + contact -> "Survey Entries" tab
 //
 // Every request: saved in public.growth_form_leads, Telegram alert (same chat as website enquiries),
 // and a Google Sheet row (one tab per service, "Callback Requests" for callbacks; details update the lead's row).
@@ -20,18 +21,21 @@ const cors = {
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
 
-type Svc = "algo" | "development" | "automation" | "marketing" | "general" | "corporate";
-const SVCS: Svc[] = ["algo", "development", "automation", "marketing", "general", "corporate"];
+type Svc = "algo" | "development" | "automation" | "marketing" | "general" | "corporate" | "msme" | "startup";
+const SVCS: Svc[] = ["algo", "development", "automation", "marketing", "general", "corporate", "msme", "startup"];
 const TAB: Record<Svc, string> = {
   algo: "Algo Leads", development: "Development Leads", automation: "Automation Leads",
   marketing: "Marketing Leads", general: "General Leads", corporate: "Corporate Leads",
+  msme: "General Leads", startup: "General Leads",
 };
+const SURVEY_TAB = "Survey Entries";
 const CALLBACK_TAB = "Callback Requests";
 const LABEL: Record<Svc, string> = {
   algo: "TRADING SOFTWARE", development: "SOFTWARE DEVELOPMENT", automation: "AUTOMATION",
   marketing: "DIGITAL MARKETING", general: "GENERAL", corporate: "CORPORATE",
+  msme: "MSME", startup: "STARTUP",
 };
-const PREFIX: Record<Svc, string> = { algo: "ALG", development: "DEV", automation: "AUT", marketing: "MKT", general: "GEN", corporate: "CRP" };
+const PREFIX: Record<Svc, string> = { algo: "ALG", development: "DEV", automation: "AUT", marketing: "MKT", general: "GEN", corporate: "CRP", msme: "MSM", startup: "STU" };
 const BONUS: Record<Svc, string> = {
   algo: "*1-Year FREE AMC* and *free backtest report*",
   development: "*1-Year FREE AMC* and *free design mockup*",
@@ -39,13 +43,24 @@ const BONUS: Record<Svc, string> = {
   marketing: "*free digital audit* and *Google Business Profile tune-up*",
   general: "*1-Year FREE AMC* and *free audit*",
   corporate: "*1-Year FREE AMC* and *free digital audit*",
+  msme: "*free business audit*",
+  startup: "*free MVP / tech roadmap*",
 };
+// survey answers: [key, Sheet header, Telegram label]
+const SURVEY: [string, string, string][] = [
+  ["bizType", "Business Type", "🏪 Business"], ["teamSize", "Team Size", "👥 Team"], ["stage", "Startup Stage", "🚀 Stage"],
+  ["experience", "Trading Experience", "🎓 Experience"], ["markets", "Markets", "📊 Markets"], ["platform", "Platform", "🧰 Platform"],
+  ["challenges", "Top Challenges", "😣 Challenges"], ["tools", "Tools Used", "🛠 Tools"], ["budget", "Monthly Tech Budget", "💰 Budget"],
+  ["wish", "Fix One Thing", "✨ Would fix"], ["prize", "Preferred Prize", "🎁 Prize"],
+];
+const SEGMENT: Record<string, Svc> = { msme: "msme", startup: "startup", algo: "algo" };
+const SEGMENT_LABEL: Record<string, string> = { msme: "MSME / Small business", startup: "Startup", algo: "Retail algo trader" };
 // optional details: [key, Sheet header, Telegram label]
 const DETAILS: [string, string, string][] = [
   ["company", "Company", "🏢 Company"], ["email", "Email", "✉️ Email"], ["city", "City / Country", "📍 City"],
   ["website", "Website / Instagram", "🌐 Web"], ["timeline", "Timeline", "⏱ Timeline"], ["painText", "Problem (in their words)", "📝 Problem"],
 ];
-const ID_RE = /^(ALG|DEV|AUT|MKT|GEN|CRP|CBK)-\d{6}-[A-Z0-9]{4}$/;
+const ID_RE = /^(ALG|DEV|AUT|MKT|GEN|CRP|CBK|SRV|MSM|STU)-\d{6}-[A-Z0-9]{4}$/;
 
 const env = (k: string, d = "") => (Deno.env.get(k) || d).trim();
 const esc = (s: string) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -145,9 +160,9 @@ Deno.serve(async (req) => {
   const t = Number(body._t);
   if (Number.isFinite(t) && t > 0 && Date.now() - t < 2000) return json({ ok: true, leadId: "OK" });
 
-  const kind = body.kind === "callback" ? "callback" : body.kind === "details" ? "details" : "lead";
+  const kind = body.kind === "callback" ? "callback" : body.kind === "details" ? "details" : body.kind === "survey" ? "survey" : "lead";
   const d: Record<string, string> = {};
-  for (const [k, v] of Object.entries(body)) if (k !== "hp" && k !== "_t") d[k] = clean(v, k === "painText" ? 2000 : 300);
+  for (const [k, v] of Object.entries(body)) if (k !== "hp" && k !== "_t") d[k] = clean(v, k === "painText" || k === "wish" ? 1000 : 300);
   const svc: Svc = SVCS.includes(d.formType as Svc) ? (d.formType as Svc) : "general";
 
   const phoneIntl = normalisePhone(d.phone || "");
@@ -201,6 +216,69 @@ Deno.serve(async (req) => {
     if (!tg.ok) console.warn("telegram not sent:", tg.reason);
     if (!sheet.ok) console.warn("sheet not updated:", sheet.reason);
     return json({ ok: true, leadId: lead.lead_id });
+  }
+
+  // ------------------------------------------------------------------- survey
+  if (kind === "survey") {
+    const seg = SEGMENT[d.segment] ? d.segment : "";
+    if (!seg || !d.name) return json({ ok: false, error: "Please fill all required fields." }, 400);
+    if (d.consent !== "yes") return json({ ok: false, error: "Please accept the terms to enter the draw." }, 400);
+    const { data: dup } = await admin.from("growth_form_leads").select("lead_id")
+      .eq("phone_intl", phoneIntl).eq("lead_kind", "survey").limit(1).maybeSingle();
+    if (dup) return json({ ok: true, leadId: dup.lead_id, duplicate: true });  // one entry per number
+    const { count: sc } = await admin.from("growth_form_leads").select("id", { count: "exact", head: true })
+      .eq("ip_hash", ipHash).gte("created_at", new Date(Date.now() - 3600e3).toISOString());
+    if ((sc ?? 0) >= 6) return json({ ok: false, error: "Too many requests. Please WhatsApp us instead." }, 429);
+
+    const svc = SEGMENT[seg];
+    const leadId = makeId("SRV");
+    const nChallenges = (d.challenges || "").split(",").filter((x) => x.trim()).length;
+    let score = 20 + num(d._budgetScore, 40) + Math.min(10, nChallenges * 4);
+    if ((d.wish || "").length >= 25) score += 10;
+    if (d.email) score += 5;
+    if (/^(11|51|200)/.test(d.teamSize || "") || /Revenue|Launched/i.test(d.stage || "")) score += 10;
+    score = Math.min(100, score);
+    const priority = priorityOf(score);
+    const top = (d.challenges || "").split(",")[0].trim() || "the problems you shared";
+    const first = d.name.split(/\s+/)[0];
+    const wa = waUrl(phoneIntl, `Hi ${first}, this is ${env("GROWTH_YOUR_NAME", "Anshu")} from GrowWWW 👋\n\nThanks for taking our survey! You're entered in the draw (Entry ID ${leadId}) 🏆\n\nYou mentioned "${top}". We help businesses fix exactly that. Would a free 10-min call with a quick fix plan be useful?`);
+    const answers: Record<string, string> = { segment: seg };
+    for (const [k] of SURVEY) if (d[k]) answers[k] = d[k];
+
+    const { error: se } = await admin.from("growth_form_leads").insert({
+      lead_id: leadId, lead_kind: "survey", form_type: svc, service: "SURVEY · " + LABEL[svc], issue: top,
+      name: d.name, phone: d.phone, phone_intl: phoneIntl, email: d.email || null, city: d.city || null,
+      budget: d.budget || null, pain_text: d.wish || null, score, priority, answers,
+      source: d.source || "Direct", ip_hash: ipHash, status: "new",
+    });
+    if (se) { console.error("insert failed", se); return json({ ok: false, error: "Something went wrong. Please WhatsApp us." }, 500); }
+
+    const lines = [
+      `📋 <b>SURVEY ENTRY · ${esc(SEGMENT_LABEL[seg])}</b> · ${priority} ${score}/100`,
+      "",
+      `👤 <b>${esc(d.name)}</b>${d.city ? " · " + esc(d.city) : ""}`,
+      `📱 <code>+${phoneIntl}</code>`,
+      d.email ? `✉️ ${esc(d.email)}` : "",
+      "",
+      ...SURVEY.filter(([k]) => d[k]).map(([k, , label]) => `${label}: ${esc(d[k])}`),
+      "",
+      `🆔 <code>${leadId}</code> · ${esc(d.source || "Direct")} · ${when}`,
+    ].filter((l, i, a) => l !== "" || (i > 0 && a[i - 1] !== ""));
+    const row: Record<string, string | number> = {
+      "Timestamp (IST)": when, "Lead ID": leadId, "Priority": priority, "Score": score, "Status": "New",
+      "WhatsApp Follow-up": wa, "Segment": SEGMENT_LABEL[seg], "Name": d.name, "WhatsApp No.": "+" + phoneIntl,
+      "Email": d.email || "", "City / Country": d.city || "",
+    };
+    for (const [k, header] of SURVEY) row[header] = d[k] || "";
+    row["Source"] = d.source || "Direct"; row["Notes"] = "";
+    const [tg, sheet] = await Promise.all([
+      sendTelegram(lines.join("\n"), [[{ text: `💬 WhatsApp ${first}`, url: wa }], ...sheetButton()]),
+      sendToSheet(SURVEY_TAB, row),
+    ]);
+    if (!tg.ok) console.warn("telegram not sent:", tg.reason);
+    if (!sheet.ok) console.warn("sheet not updated:", sheet.reason);
+    await admin.from("growth_form_leads").update({ telegram_sent: tg.ok, sheet_sent: sheet.ok }).eq("lead_id", leadId);
+    return json({ ok: true, leadId });
   }
 
   // --------------------------------------------------------- lead / callback
